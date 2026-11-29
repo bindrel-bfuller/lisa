@@ -14,11 +14,21 @@ folder of plain files that you own.
 ## What she does
 
 - **Builds a course from a topic.** Name any topic, or ask for some ideas. Lisa
-  lays out units and lessons in teaching order. Topics in Personal Finance,
-  Artificial Intelligence and Mathematics are placed on her own topic list,
-  organized with an eye toward published standards. Any other topic works too.
+  lays out units and lessons in teaching order, placing the course on her own
+  map of 26 areas of learning. In Personal Finance, Artificial Intelligence and
+  Mathematics, 424 topics come ready to teach, so a topic is taught the same way
+  in every course. Any other topic works too.
+- **Teaches the pieces, then putting them together.** Some topics combine
+  others: working out a week's net pay takes overtime, payroll tax and
+  deductions at once. Lisa teaches the pieces, then the combination, and when
+  you're stuck she works out whether the gap is a piece or putting them
+  together.
 - **Teaches, then checks.** Each lesson ends with a short quiz. Lisa's server
   scores every answer, not the chat, and records it as evidence.
+- **Lets you practice, if you want to.** By default, Lisa teaches a whole unit
+  in one lesson, then quizzes it. Turn practice on and she takes a topic at a
+  time: she asks what you already know, lets you try before she shows you, and
+  ends each topic with something to try.
 - **Reviews on a schedule.** A miss comes back the next day. A topic you know
   comes back after longer and longer gaps as your level rises from basic to
   working, solid and mastered.
@@ -27,11 +37,10 @@ folder of plain files that you own.
 
 ## Standards
 
-Lisa's topic lists are her own, organized with an eye toward published standards:
-the National Standards for Personal Financial Education (2021), the Common Core
-State Standards for Mathematics, and AI4K12's Five Big Ideas in AI. Lisa is not
-affiliated with or endorsed by their publishers (the Council for Economic
-Education and Jump$tart; the NGA Center and CCSSO; the AI4K12 Initiative).
+Lisa's subjects and their terms are her own. Published standards, such as the
+National Standards for Personal Financial Education, are a check on them for
+gaps, not their structure. Lisa is not affiliated with or endorsed by any
+standard's publisher.
 
 ## What you need
 
@@ -65,10 +74,15 @@ Education and Jump$tart; the NGA Center and CCSSO; the AI4K12 Initiative).
    `setup.py`: its window closes before you can read what it says.
 4. Quit Claude Desktop fully: close its window, then right-click Claude's icon in
    the system tray, near the clock, and choose **Exit**. Then open it again.
-5. In a new chat, open the **+** menu and pick Lisa's **Set up** prompt.
+5. Let Lisa's tools run without asking each time: in a chat, open the **+**
+   menu, then **Plugins**, then **Manage Plugins**; click **Lisa**, and set her
+   tools to **Always allow**. Some versions of Claude Desktop group the tools,
+   with one setting per group; others list each tool.
+6. In a new chat, open the **+** menu and pick Lisa's **Set up** prompt.
 
 To upgrade, extract the new release over the same folder and run `py setup.py`
-again. Your courses and record are kept.
+again. Your courses and record are kept. A tool that's new in the release asks
+once, unless you set it to Always allow as in step 5.
 
 ## Working with Lisa
 
@@ -78,6 +92,8 @@ Lisa's prompts are in the **+** menu of a new chat:
 - **Create a course**: name a topic, or leave it blank to get some ideas.
 - **Start a session**: your next lesson, or a review if one is due.
 - **Check progress**: where you stand in a course.
+- **Practice on or off**: whether lessons take a topic at a time, with
+  something to try.
 - **Help** and **Send feedback**.
 
 After the first prompt, plain words work too: "keep going", "how am I doing?",
