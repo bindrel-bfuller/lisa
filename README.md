@@ -15,7 +15,7 @@ folder of plain files that you own.
 
 - **Builds a course from a topic.** Name any topic, or ask for some ideas. Lisa
   lays out units and lessons in teaching order, placing the course on her own
-  map of 26 areas of learning. In Personal Finance, Artificial Intelligence and
+  map of 26 content areas of learning. In Personal Finance, Artificial Intelligence and
   Mathematics, 424 topics come ready to teach, so a topic is taught the same way
   in every course. Any other topic works too.
 - **Teaches the pieces, then putting them together.** Some topics combine
