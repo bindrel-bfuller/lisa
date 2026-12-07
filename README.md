@@ -8,8 +8,8 @@ have it.
 Your courses and your record of what you know stay on your own computer, in a
 folder of plain files that you own.
 
-**Status:** an early release (v0.1), tested on Windows. Feedback is very welcome
-(see below).
+**Status:** an early release (v0.1), tested on Windows and Mac. Feedback is very
+welcome (see below).
 
 ## What she does
 
@@ -44,45 +44,61 @@ standard's publisher.
 
 ## What you need
 
-- Windows with [Claude Desktop](https://claude.ai/download), signed in.
-- A Claude plan. Lisa is tested on Claude Pro. The Free plan is untested, and its
-  usage limits may cut a session short.
-- Python 3.11 or later, from [python.org](https://www.python.org/downloads/) or
-  the Microsoft Store.
+- [Claude Desktop](https://claude.ai/download) on Windows or Mac, signed in.
+  Lisa runs on the Node.js that comes with Claude Desktop, so there is nothing
+  else to install.
+- A Claude plan. Lisa works on any Claude plan, including Free. On Free, creating
+  a course and its first lesson can use a whole usage window, and the session
+  picks up where it stopped after the limit resets.
 
 ## Install
 
-1. Download `lisa-<version>.zip` from the
+The video shows the steps below, from the downloaded file to Lisa's first
+reply.
+
+https://github.com/user-attachments/assets/f29a4e64-2851-4136-adf5-296184f3eed9
+
+1. Download `lisa-<version>.mcpb` from the
    [latest release](https://github.com/bindrel-bfuller/lisa/releases/latest).
-2. Right-click the zip, choose **Extract All**, and extract it to your user
-   folder, `C:\Users\<you>`. This makes a folder named `Lisa-app`. Claude Desktop
-   runs Lisa from that folder, so don't move or delete it. Avoid folders that
-   OneDrive syncs, such as Documents or Desktop: OneDrive can make the files
-   online-only.
-3. Open the `Lisa-app` folder and right-click an empty space in it.
-   - On Windows 11, choose **Open in Terminal**.
-   - On Windows 10, hold Shift as you right-click and choose **Open PowerShell
-     window here**.
+2. In Claude Desktop, go to **Settings** > **Desktop app** > **Extensions**,
+   and drag the file onto that page. You can also choose it from
+   **Advanced settings** > **Install Extension…** on the same page. On a Mac,
+   double-clicking the file works too; on Windows, double-clicking asks which
+   app to open it with, so use the Extensions page.
+3. Claude Desktop shows Lisa's details and a warning that she isn't from
+   Anthropic's directory of extensions. Lisa is installed from this page
+   instead, so the warning is expected. Choose **Install**.
+4. Wait until Lisa shows as running in the list of extensions; opening her
+   settings while she is still starting shows an error. Then click **Lisa** and
+   set each of the three groups of tools (**Interactive**, **Read** and
+   **Write**) to **Always allow**, so they run without asking each time.
+   Otherwise Claude asks the first time each tool runs.
+5. In a new chat, open the **+** menu and pick Lisa's **Set up** prompt. There
+   is no need to restart Claude Desktop.
 
-   Then run:
+## Upgrade
 
-   ```
-   py setup.py
-   ```
+To upgrade to a new release, install its `.mcpb` the same way. Your courses and
+record are kept. A tool that's new in the release asks once before it runs.
+Going back to an earlier release isn't supported.
 
-   If `py` is not found, run `python setup.py` instead. Don't double-click
-   `setup.py`: its window closes before you can read what it says.
-4. Quit Claude Desktop fully: close its window, then right-click Claude's icon in
-   the system tray, near the clock, and choose **Exit**. Then open it again.
-5. Let Lisa's tools run without asking each time: in a chat, open the **+**
-   menu, then **Plugins**, then **Manage Plugins**; click **Lisa**, and set her
-   tools to **Always allow**. Some versions of Claude Desktop group the tools,
-   with one setting per group; others list each tool.
-6. In a new chat, open the **+** menu and pick Lisa's **Set up** prompt.
+**From v0.1.10 or v0.1.11** (the releases installed with `setup.py`), in this
+order:
 
-To upgrade, extract the new release over the same folder and run `py setup.py`
-again. Your courses and record are kept. A tool that's new in the release asks
-once, unless you set it to Always allow as in step 5.
+1. Remove the old Lisa: in a chat, open the **+** menu, then **Plugins**; next
+   to **Lisa**, open the **…** menu and choose **Remove**.
+2. Install the `.mcpb` as above, and set her tools to **Always allow**.
+
+Your courses and record stay in your `Lisa` folder (`%USERPROFILE%\Lisa` on
+Windows, `~/Lisa` on Mac) and are kept. The old release folder, such as
+`Lisa-app`, is no longer used and is safe to delete.
+
+## Troubleshooting
+
+- **Lisa's tools don't start.** Go to **Settings** > **Desktop app** >
+  **Extensions** > **Advanced settings** and make sure **Use built-in Node.js
+  for MCP** is on. Turn it off only if you have Node.js 22 or later installed
+  yourself.
 
 ## Working with Lisa
 
@@ -102,16 +118,17 @@ After the first prompt, plain words work too: "keep going", "how am I doing?",
 ## Privacy
 
 - **Your record stays on your computer.** Lisa keeps your courses, lessons,
-  questions and record of answers in `%USERPROFILE%\Lisa`, as plain JSON and
-  Markdown files. Lisa sends nothing over the network.
+  questions and record of answers in your `Lisa` folder (`%USERPROFILE%\Lisa`
+  on Windows, `~/Lisa` on Mac), as plain JSON and Markdown files. Lisa sends
+  nothing over the network.
 - **No account, no tracking.** Lisa has no sign-up of her own and collects no
   usage data.
 - **The chat goes to Claude.** As in any Claude conversation, what you and Lisa
   say in the chat, including the lessons, your answers and what she shows
   from your record, goes to Anthropic under your Claude account's terms and
   privacy settings.
-- **You can erase it.** Delete the `%USERPROFILE%\Lisa` folder to remove your
-  courses and record. Lisa keeps no other copy; your past chats stay in Claude.
+- **You can erase it.** Delete the `Lisa` folder to remove your courses and
+  record. Lisa keeps no other copy; your past chats stay in Claude.
 - **Feedback is public.** Posts in Discussions can be read by anyone, so leave
   out anything personal.
 
