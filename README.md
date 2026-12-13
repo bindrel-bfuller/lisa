@@ -15,9 +15,14 @@ welcome (see below).
 
 - **Builds a course from a topic.** Name any topic, or ask for some ideas. Lisa
   lays out units and lessons in teaching order, placing the course on her own
-  map of 26 content areas of learning. In Personal Finance, Artificial Intelligence and
-  Mathematics, 424 topics come ready to teach, so a topic is taught the same way
-  in every course. Any other topic works too.
+  map of 26 content areas of learning. In Personal Finance, Artificial
+  Intelligence, Mathematics, and Business and Work, 669 topics come ready to
+  teach, so a topic is taught the same way in every course. Any other topic
+  works too.
+- **Builds it for your purpose.** Lisa asks what a course is for, if you
+  haven't said, and sets its lessons, examples and questions in that context.
+  If you tell her about your work, she asks before keeping it, so later courses
+  can use it.
 - **Teaches the pieces, then putting them together.** Some topics combine
   others: working out a week's net pay takes overtime, payroll tax and
   deductions at once. Lisa teaches the pieces, then the combination, and when
@@ -41,6 +46,11 @@ Lisa's subjects and their terms are her own. Published standards, such as the
 National Standards for Personal Financial Education, are a check on them for
 gaps, not their structure. Lisa is not affiliated with or endorsed by any
 standard's publisher.
+
+## Design
+
+How Lisa is designed, and the learning research behind each part of the
+design, is in [DESIGN.md](DESIGN.md).
 
 ## What you need
 
@@ -78,9 +88,11 @@ https://github.com/user-attachments/assets/f29a4e64-2851-4136-adf5-296184f3eed9
 
 ## Upgrade
 
-To upgrade to a new release, install its `.mcpb` the same way. Your courses and
-record are kept. A tool that's new in the release asks once before it runs.
-Going back to an earlier release isn't supported.
+**From v0.1.12 or later**, install the new release's `.mcpb` the same way. Your
+courses and record are kept. Tools that are new or changed in the release go
+back to asking, even if you set them to **Always allow**, so set her three
+groups of tools to **Always allow** again. Going back to an earlier release
+isn't supported.
 
 **From v0.1.10 or v0.1.11** (the releases installed with `setup.py`), in this
 order:
@@ -113,13 +125,14 @@ Lisa's prompts are in the **+** menu of a new chat:
 - **Help** and **Send feedback**.
 
 After the first prompt, plain words work too: "keep going", "how am I doing?",
-"that question is bad".
+"that question is bad", "change what you know about me".
 
 ## Privacy
 
 - **Your record stays on your computer.** Lisa keeps your courses, lessons,
-  questions and record of answers in your `Lisa` folder (`%USERPROFILE%\Lisa`
-  on Windows, `~/Lisa` on Mac), as plain JSON and Markdown files. Lisa sends
+  questions, record of answers, and anything about you she's asked to keep,
+  such as your work, in your `Lisa` folder (`%USERPROFILE%\Lisa` on Windows,
+  `~/Lisa` on Mac), as plain JSON and Markdown files. Lisa sends
   nothing over the network.
 - **No account, no tracking.** Lisa has no sign-up of her own and collects no
   usage data.
