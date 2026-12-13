@@ -1,6 +1,6 @@
 # Lisa: design summary
 
-This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.12, the current release. The README describes Lisa's behavior from the learner's side.
+This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.13, the current release. The README describes Lisa's behavior from the learner's side.
 
 **Terminology.** An *element* is a knowledge component, and learners see it as a topic. A *question* is an assessment item, and each wrong option is a distractor. A *level* is the learner's estimated proficiency on one element. The *tutor* is the host language model acting under Lisa's playbook. The *server* is Lisa's MCP server, which holds the learner record.
 
@@ -39,9 +39,9 @@ The table pairs each design decision with the principle behind it and its source
 
 Lisa maintains its own domain taxonomy of 26 domains, shown to learners as content areas, and 175 subjects. Published standards are used to check the taxonomy for coverage gaps. They do not determine its structure.
 
-The element is the unit Lisa teaches, assesses and tracks. A nuclear element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.12 ships 424 elements for Personal Finance, Artificial Intelligence and Mathematics. For other subjects, the tutor authors the elements a course needs.
+The element is the unit Lisa teaches, assesses and tracks. An atomic element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.13 ships 669 elements for Personal Finance, Artificial Intelligence, Mathematics, and Business and Work. For other subjects, the tutor authors the elements a course needs.
 
-A course is generated from a topic the learner names. It consists of units, each designed for one sitting, and each unit states what the learner will be able to do after it.
+A course is generated from a topic the learner names. It consists of units, each designed for one sitting, and each unit states what the learner will be able to do after it. The course is built for the learner's stated purpose, and a learner may keep a background, such as their occupation, on their device for later courses.
 
 ## 4. Evidence and proficiency
 
