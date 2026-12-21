@@ -16,24 +16,34 @@ welcome (see below).
 - **Builds a course from a topic.** Name any topic, or ask for some ideas. Lisa
   lays out units and lessons in teaching order, placing the course on her own
   map of 26 content areas of learning. In Personal Finance, Artificial
-  Intelligence, Mathematics, and Business and Work, 669 topics come ready to
+  Intelligence, Mathematics, and Business and Work, 692 topics come ready to
   teach, so a topic is taught the same way in every course. Any other topic
   works too.
 - **Builds it for your purpose.** Lisa asks what a course is for, if you
   haven't said, and sets its lessons, examples and questions in that context.
   If you tell her about your work, she asks before keeping it, so later courses
-  can use it.
+  can use it. Each lesson opens by tying its unit to that purpose.
 - **Teaches the pieces, then putting them together.** Some topics combine
   others: working out a week's net pay takes overtime, payroll tax and
   deductions at once. Lisa teaches the pieces, then the combination, and when
   you're stuck she works out whether the gap is a piece or putting them
   together.
 - **Teaches, then checks.** Each lesson ends with a short quiz. Lisa's server
-  scores every answer, not the chat, and records it as evidence.
+  scores every answer, not the chat, and records it as evidence. Ask her to
+  "explain it another way" and she teaches the topic by a different route.
+- **Shows pictures where they help.** Some Mathematics topics come with a
+  picture, such as a graph to read or the squares on a right triangle's sides,
+  shown as a card at the step that uses it.
 - **Lets you practice, if you want to.** By default, Lisa teaches a whole unit
   in one lesson, then quizzes it. Turn practice on and she takes a topic at a
   time: she asks what you already know, lets you try before she shows you, and
   ends each topic with something to try.
+- **Writes simpler, if you ask.** Say "use simpler words" and she writes in
+  shorter sentences and more common words. Your topics and record stay the
+  same.
+- **Tells you whose rules a topic describes.** Some topics, such as US income
+  tax, describe one place's rules. Tell her where you live, and she tells you
+  when a course teaches another place's rules, which may differ from yours.
 - **Reviews on a schedule.** A miss comes back the next day. A topic you know
   comes back after longer and longer gaps as your level rises from basic to
   working, solid and mastered.
@@ -125,15 +135,16 @@ Lisa's prompts are in the **+** menu of a new chat:
 - **Help** and **Send feedback**.
 
 After the first prompt, plain words work too: "keep going", "how am I doing?",
-"that question is bad", "change what you know about me".
+"explain it another way", "that question is bad", "use simpler words", "I live
+in Ontario", "change what you know about me".
 
 ## Privacy
 
 - **Your record stays on your computer.** Lisa keeps your courses, lessons,
   questions, record of answers, and anything about you she's asked to keep,
-  such as your work, in your `Lisa` folder (`%USERPROFILE%\Lisa` on Windows,
-  `~/Lisa` on Mac), as plain JSON and Markdown files. Lisa sends
-  nothing over the network.
+  such as your work or where you live, in your `Lisa` folder
+  (`%USERPROFILE%\Lisa` on Windows, `~/Lisa` on Mac), as plain JSON and
+  Markdown files. Lisa sends nothing over the network.
 - **No account, no tracking.** Lisa has no sign-up of her own and collects no
   usage data.
 - **The chat goes to Claude.** As in any Claude conversation, what you and Lisa
