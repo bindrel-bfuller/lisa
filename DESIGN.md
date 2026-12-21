@@ -1,6 +1,6 @@
 # Lisa: design summary
 
-This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.13, the current release. The README describes Lisa's behavior from the learner's side.
+This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.14, the current release. The README describes Lisa's behavior from the learner's side.
 
 **Terminology.** An *element* is a knowledge component, and learners see it as a topic. A *question* is an assessment item, and each wrong option is a distractor. A *level* is the learner's estimated proficiency on one element. The *tutor* is the host language model acting under Lisa's playbook. The *server* is Lisa's MCP server, which holds the learner record.
 
@@ -30,16 +30,18 @@ The table pairs each design decision with the principle behind it and its source
 | After repeated errors, the tutor checks prerequisites to locate the one the learner lacks. | A learner's knowledge state is a subset of a domain ordered by prerequisite relations. | Doignon & Falmagne (1985) |
 | Every element's explanation includes a worked example. | Studying worked examples reduces cognitive load for novices compared with unguided problem solving. | Sweller & Cooper (1985) |
 | Instructional support is reduced as the learner shows prior knowledge. | Guidance that helps novices can impair learning for more knowledgeable learners (the expertise reversal effect). | Kalyuga et al. (2003) |
-| With practice on, the learner attempts a composite problem before instruction. | Problem solving before instruction can improve conceptual understanding and transfer (productive failure). | Kapur (2008) |
+| With practice on, the learner attempts a procedure's or a composite's problem before instruction. | Problem solving before instruction can improve conceptual understanding and transfer (productive failure). | Kapur (2008) |
 | Hints are given one at a time, from the incorrect step through its prerequisites. | Tutoring support is effective when it is contingent on the learner's need (scaffolding). | Wood, Bruner & Ross (1976) |
 | Each distractor corresponds to a cataloged misconception. | Misconception-based distractors make item responses diagnostic. | Sadler (1998) |
 | The learner model, the evidence rules and the items derive from the same element objectives. | Assessment design links a student model, an evidence model and task models in one evidentiary argument. | Mislevy, Steinberg & Almond (2003) |
 
 ## 3. Knowledge structure
 
-Lisa maintains its own domain taxonomy of 26 domains, shown to learners as content areas, and 175 subjects. Published standards are used to check the taxonomy for coverage gaps. They do not determine its structure.
+Lisa maintains its own domain taxonomy of 26 domains, shown to learners as content areas, and 176 subjects. Published standards are used to check the taxonomy for coverage gaps. They do not determine its structure.
 
-The element is the unit Lisa teaches, assesses and tracks. An atomic element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.13 ships 669 elements for Personal Finance, Artificial Intelligence, Mathematics, and Business and Work. For other subjects, the tutor authors the elements a course needs.
+The element is the unit Lisa teaches, assesses and tracks. An atomic element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.14 ships 692 elements for Personal Finance, Artificial Intelligence, Mathematics, and Business and Work. For other subjects, the tutor authors the elements a course needs.
+
+Some elements and terms carry a picture, where an objective works on it or where it holds a spatial relation. The model is given the picture's description, never the picture, and the learner sees the picture as a card at the step that uses it. A picture with variables is drawn with a question's values, or the tutor's own when teaching. An element that describes one place's rules, such as US income tax, names its jurisdiction, and where the learner has given theirs, the tutor and the session's card say when a course or session describes another place's rules.
 
 A course is generated from a topic the learner names. It consists of units, each designed for one sitting, and each unit states what the learner will be able to do after it. The course is built for the learner's stated purpose, and a learner may keep a background, such as their occupation, on their device for later courses.
 
@@ -51,15 +53,15 @@ Proficiency on each element is reported at four levels, basic, working, solid an
 
 ## 5. How a session runs
 
-Lisa runs as an MCP server. The host language model calls the server's tools and follows Lisa's playbook. A session is either a lesson, which teaches one unit and then assesses it, or a review, which assesses elements that are due and re-teaches those answered incorrectly.
+Lisa runs as an MCP server. The host language model calls the server's tools and follows Lisa's playbook. A session is either a lesson, which teaches one unit and then assesses it, or a review, which assesses elements that are due and re-teaches those answered incorrectly. A lesson opens by tying its unit to the course's purpose. When elements are due and the next unit is ready, the tutor offers both and suggests the review first.
 
-The learner chooses one of two instructional modes. With practice off, Lisa presents a whole unit and then the quiz. With practice on, she presents one element at a time, asks about the learner's prior knowledge first and ends each element with a practice task. During a quiz, the learner may flag an item as faulty, and the tutor authors a replacement.
+The learner chooses one of two instructional modes. With practice off, Lisa presents a whole unit and then the quiz. With practice on, she presents one element at a time, asks about the learner's prior knowledge first, has the learner attempt a procedure's problem before showing the method, and ends each element with a practice task. During a quiz, the learner may flag an item as faulty, and the tutor authors a replacement.
 
 ## 6. Pedagogy
 
-Lisa teaches in complete, conversational sentences, addressed to an adult without specialist training. Instruction begins from an observable phenomenon or question, and each term is defined on first use.
+Lisa teaches in complete, conversational sentences, addressed to an adult without specialist training. Instruction begins from an observable phenomenon or question, and each term is defined on first use. The learner may choose simpler wording, with shorter sentences and more common words, which changes how the text is said and not what it teaches.
 
-Each element's explanation is authored once and used in every lesson. Adaptation varies the instructional support, not the content. Lisa reduces support where the learner shows prior knowledge and increases it where they do not.
+Each element's explanation is authored once and used in every lesson. Adaptation varies the instructional support, not the content. Lisa reduces support where the learner shows prior knowledge and increases it where they do not. At the learner's request, she explains an element another way, with another example or starting point.
 
 When a response is incorrect, Lisa identifies what in it is correct, names the incorrect step and demonstrates that step correctly. She distinguishes productive struggle from impasse. A learner who is still trying new approaches receives a hint, and a learner at an impasse receives re-instruction. Hints are given one at a time, starting with the incorrect step and then addressing its prerequisites. When an error traces to the lesson, Lisa attributes it to the lesson, not to the learner.
 
@@ -75,7 +77,7 @@ Elements and items are authored under written rules. Taxonomy elements are autho
 - **Instruction, not professional advice.** Lisa teaches medicine, law, psychology and finance up to examination level. She does not diagnose the learner or advise on the learner's own health, legal or financial matters. If a health or safety concern appears urgent, she directs the learner to seek help first.
 - **The server is authoritative for the record.** It selects items, scores responses and computes levels. The tutor does not grade responses, record responses outside a quiz, or report a level the record does not show.
 - **Learner-initiated actions.** Actions taken on the learner's behalf, such as creating a course, run only at the learner's explicit request.
-- **Exact reports.** Progress, quiz results and session summaries are rendered from the record as cards. The tutor adds at most one line.
+- **Exact reports.** Progress, quiz results, session summaries and pictures are rendered by the server as cards. The tutor adds at most one line.
 - **Local data.** The record is stored on the learner's computer as JSON and Markdown files. Lisa makes no network requests and collects no usage data. The conversation is sent to the model provider, as with any chat.
 
 **Known limits.** This release accepts the following limits.
