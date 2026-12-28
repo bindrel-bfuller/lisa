@@ -16,7 +16,7 @@ welcome (see below).
 - **Builds a course from a topic.** Name any topic, or ask for some ideas. Lisa
   lays out units and lessons in teaching order, placing the course on her own
   map of 26 content areas of learning. In Personal Finance, Artificial
-  Intelligence, Mathematics, and Business and Work, 692 topics come ready to
+  Intelligence, Mathematics, and Business and Work, 753 topics come ready to
   teach, so a topic is taught the same way in every course. Any other topic
   works too.
 - **Builds it for your purpose.** Lisa asks what a course is for, if you
@@ -31,6 +31,9 @@ welcome (see below).
 - **Teaches, then checks.** Each lesson ends with a short quiz. Lisa's server
   scores every answer, not the chat, and records it as evidence. Ask her to
   "explain it another way" and she teaches the topic by a different route.
+- **Asks you to spot what's wrong.** Once you know certain topics on working with
+  AI well, a review can show you an assistant's work, such as a prompt or a
+  merged summary, and ask what, if anything, is wrong with it.
 - **Shows pictures where they help.** Some Mathematics topics come with a
   picture, such as a graph to read or the squares on a right triangle's sides,
   shown as a card at the step that uses it.
