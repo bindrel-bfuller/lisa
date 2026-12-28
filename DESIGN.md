@@ -1,6 +1,6 @@
 # Lisa: design summary
 
-This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.14, the current release. The README describes Lisa's behavior from the learner's side.
+This is a summary of Lisa's design and the research basis for each design decision. It covers v0.1.15, the current release. The README describes Lisa's behavior from the learner's side.
 
 **Terminology.** An *element* is a knowledge component, and learners see it as a topic. A *question* is an assessment item, and each wrong option is a distractor. A *level* is the learner's estimated proficiency on one element. The *tutor* is the host language model acting under Lisa's playbook. The *server* is Lisa's MCP server, which holds the learner record.
 
@@ -39,7 +39,7 @@ The table pairs each design decision with the principle behind it and its source
 
 Lisa maintains its own domain taxonomy of 26 domains, shown to learners as content areas, and 176 subjects. Published standards are used to check the taxonomy for coverage gaps. They do not determine its structure.
 
-The element is the unit Lisa teaches, assesses and tracks. An atomic element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.14 ships 692 elements for Personal Finance, Artificial Intelligence, Mathematics, and Business and Work. For other subjects, the tutor authors the elements a course needs.
+The element is the unit Lisa teaches, assesses and tracks. An atomic element is a fact, concept, procedure or disposition. A composite element defines one operation over other elements, such as estimating a bond fund's price change when interest rates change. Each element has objectives, a catalog of known errors and an explanation with a worked example. v0.1.15 ships 753 elements for Personal Finance, Artificial Intelligence, Mathematics, and Business and Work. For other subjects, the tutor authors the elements a course needs.
 
 Some elements and terms carry a picture, where an objective works on it or where it holds a spatial relation. The model is given the picture's description, never the picture, and the learner sees the picture as a card at the step that uses it. A picture with variables is drawn with a question's values, or the tutor's own when teaching. An element that describes one place's rules, such as US income tax, names its jurisdiction, and where the learner has given theirs, the tutor and the session's card say when a course or session describes another place's rules.
 
@@ -47,7 +47,7 @@ A course is generated from a topic the learner names. It consists of units, each
 
 ## 4. Evidence and proficiency
 
-Each learner has an append-only evidence log. Only scored quiz responses count as evidence. In-lesson checks, hints and practice problems are instruction and produce no evidence. The server scores every response, not the model. A response is marked as assisted if the tutor said anything between presenting the item and receiving the response, and an assisted response has a capped effect on proficiency.
+Each learner has an append-only evidence log. Only scored quiz responses count as evidence. In-lesson checks, hints and practice problems are instruction and produce no evidence. The server scores every response, not the model. An item has lettered options, asks for a number, or shows one piece of work that holds one of the element's known errors or none, and asks which. A response is marked as assisted if the tutor said anything between presenting the item and receiving the response, and an assisted response has a capped effect on proficiency.
 
 Proficiency on each element is reported at four levels, basic, working, solid and mastered. The higher levels require correct responses to different items on different days. An incorrect response schedules the element for review the next day, and correct responses schedule reviews at increasing intervals. A correct response on a composite element is also credited to its members. The progress report shows a composite's level next to the levels of its members.
 
@@ -63,7 +63,7 @@ Lisa teaches in complete, conversational sentences, addressed to an adult withou
 
 Each element's explanation is authored once and used in every lesson. Adaptation varies the instructional support, not the content. Lisa reduces support where the learner shows prior knowledge and increases it where they do not. At the learner's request, she explains an element another way, with another example or starting point.
 
-When a response is incorrect, Lisa identifies what in it is correct, names the incorrect step and demonstrates that step correctly. She distinguishes productive struggle from impasse. A learner who is still trying new approaches receives a hint, and a learner at an impasse receives re-instruction. Hints are given one at a time, starting with the incorrect step and then addressing its prerequisites. When an error traces to the lesson, Lisa attributes it to the lesson, not to the learner.
+When a response is incorrect, Lisa identifies what in it is correct, names the incorrect step and demonstrates that step correctly. She distinguishes productive struggle from impasse. A learner who is still trying new approaches receives a hint, and a learner at an impasse receives re-instruction. Hints are given one at a time, starting with the incorrect step and then addressing its prerequisites. When an error traces to the lesson, Lisa attributes it to the lesson, not to the learner. Outside a quiz, when her own example or explanation misled or a value she gave was wrong, she says so and corrects it.
 
 ## 7. Content authoring
 
@@ -85,7 +85,7 @@ Elements and items are authored under written rules. Taxonomy elements are autho
 - The tutor authors the items and keys it is scored against. The server's check is structural, and content quality depends on the tutor's item-writing rules.
 - The tutor transcribes each response and the text preceding it, which determines whether the response is marked assisted. Transcription errors are not corrected.
 - An action the tutor takes without a request is recorded as the learner's.
-- The tutor authors only selected-response and numeric items.
+- The tutor authors only selected-response and numeric items and, for taxonomy elements, items that show one piece of work and ask what is wrong with it. It authors no open-response items.
 - The server is a boundary by convention only. A process that can run commands on the same machine can read and modify the data folder directly.
 
 ## 9. Model and platform
